@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixLab — ремонт смартфонов, ноутбуков и планшетов</title>
+<meta name="claude:search" content="Одностраничный лендинг сервисного центра FixLab по ремонту смартфонов, ноутбуков и планшетов. Есть интерактивный прайс-лист с вкладками, этапы работы, отзывы и форма заявки в модальном окне. Тёмная тема с матовым стеклом и неоново-бирюзовыми акцентами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0F172A;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--text:#E2E8F0;--mute:#94A3B8;--blue:#38BDF8;--teal:#2DD4BF;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+background-image:radial-gradient(600px 400px at 85% 5%,rgba(56,189,248,.16),transparent),radial-gradient(500px 400px at 5% 40%,rgba(45,212,191,.1),transparent)}
+a{color:inherit;text-decoration:none}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 12px;letter-spacing:-.02em;text-align:center}
+.sub{color:var(--mute);text-align:center;margin:0 auto 40px;max-width:560px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s,border-color .3s,box-shadow .3s}
+.glass:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.45);box-shadow:0 16px 40px rgba(56,189,248,.14)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:14px;font:700 15px Manrope,sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--teal));color:#06202B;box-shadow:0 8px 24px rgba(45,212,191,.3)}
+.btn-p:hover{box-shadow:0 12px 32px rgba(56,189,248,.5)}
+.btn-g{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo span{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#06202B}
+.menu{display:flex;gap:28px;color:var(--mute);font-weight:600}
+.menu a{transition:color .2s}.menu a:hover{color:var(--teal)}
+.hero{padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--teal);font-size:13px;font-weight:700}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.08;letter-spacing:-.03em;margin:18px 0}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:18px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.vis{position:relative;height:430px;display:grid;place-items:center}
+.orb{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.55),rgba(45,212,191,.15) 60%,transparent 70%);filter:blur(30px);animation:pulse 5s ease-in-out infinite}
+.phone{position:relative;width:200px;height:380px;border-radius:36px;border:2px solid rgba(255,255,255,.25);background:linear-gradient(160deg,rgba(56,189,248,.25),rgba(15,23,42,.9) 60%);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(45,212,191,.15);transform:rotate(-8deg);animation:float 6s ease-in-out infinite;display:grid;place-items:center}
+.phone::before{content:"";position:absolute;top:12px;width:64px;height:7px;border-radius:9px;background:rgba(255,255,255,.2)}
+.phone .i{width:72px;height:72px;color:var(--teal);filter:drop-shadow(0 0 14px var(--teal))}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;font-size:14px;border-radius:14px;animation:float 5s ease-in-out infinite}
+.chip .i{color:var(--teal)}
+.c1{top:50px;left:0}.c2{bottom:70px;right:0;animation-delay:-2s}.c3{bottom:20px;left:30px;animation-delay:-3s}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{padding:28px 24px}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(45,212,191,.2));color:var(--teal);margin-bottom:16px;border:1px solid var(--line)}
+.ico .i{width:26px;height:26px}
+.feat h3,.step h3{margin:0 0 6px;font-size:18px}
+.feat p,.step p{margin:0;color:var(--mute);font-size:15px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tab{padding:10px 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:700 15px Manrope,sans-serif;cursor:pointer;transition:all .25s}
+.tab:hover{color:var(--text);transform:translateY(-2px)}
+.tab.on{background:linear-gradient(135deg,var(--blue),var(--teal));color:#06202B;border-color:transparent;box-shadow:0 8px 22px rgba(45,212,191,.3)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{padding:24px;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.price h3{margin:0 0 14px;font-size:18px}
+.meta{display:flex;justify-content:space-between;align-items:center}
+.time{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px}
+.cost{font-size:22px;font-weight:800;color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{padding:28px 24px;position:relative}
+.num{font-size:44px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.step .arr{position:absolute;right:-17px;top:50%;translate:0 -50%;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--teal)}
+.step:last-child .arr{display:none}
+.rev{padding:26px}
+.stars{display:flex;gap:3px;color:#FBBF24;margin-bottom:12px}
+.stars .i{fill:#FBBF24;stroke:#FBBF24;width:18px;height:18px}
+.rev p{margin:0 0 18px;color:var(--text)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--teal));color:#06202B}
+.who small{display:block;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:56px 0 30px;background:rgba(2,6,23,.4)}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 14px}
+.li{display:flex;gap:10px;align-items:flex-start;color:var(--mute);margin-bottom:10px}
+.li .i{color:var(--teal);margin-top:3px}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);transition:all .25s}
+.soc a:hover{transform:translateY(-4px);color:var(--teal);border-color:var(--teal)}
+.copy{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(2,6,23,.7);backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.box{width:100%;max-width:420px;padding:30px;background:#16213A;position:relative;animation:in .35s both}
+.box:hover{transform:none}
+.x{position:absolute;right:14px;top:14px;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px}
+.box h3{margin:0 0 6px;font-size:22px}
+.box p{margin:0 0 18px;color:var(--mute);font-size:14px}
+input,select{width:100%;padding:13px 14px;margin-bottom:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font:500 15px Manrope,sans-serif;outline:none;transition:border .2s}
+input:focus,select:focus{border-color:var(--blue)}
+select option{background:#16213A}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok .i{width:56px;height:56px;color:var(--teal)}
+.calc{max-width:840px;margin:0 auto;padding:34px}.calc:hover{transform:none;border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.prog{display:flex;gap:8px;margin-bottom:26px}.seg{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.1);transition:background .5s,box-shadow .5s}.seg.on{background:linear-gradient(90deg,var(--blue),var(--teal));box-shadow:0 0 12px rgba(45,212,191,.5)}
+.cstep{animation:in .45s both}.clab{color:var(--mute);font-weight:600;font-size:14px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:96px;padding:18px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:700 15px Manrope,sans-serif;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.opt:hover{transform:translateY(-4px);border-color:var(--teal);background:rgba(45,212,191,.08);box-shadow:0 10px 24px rgba(45,212,191,.18)}
+.opt .i{width:30px;height:30px;color:var(--teal)}
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;background:none;border:0;color:var(--mute);font:600 14px Manrope,sans-serif;cursor:pointer;transition:color .2s}.link:hover{color:var(--teal)}.link .i{width:16px;height:16px}#back .i{rotate:180deg}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.rl{padding:24px;border-radius:18px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(45,212,191,.1));border:1px solid rgba(45,212,191,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700}
+.old{color:var(--mute);text-decoration:line-through}.big{font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--teal);line-height:1.2}.note{color:var(--mute);font-size:13px;margin-top:4px}
+.rr .li{color:var(--text)}.rr .btn{margin-top:10px;width:100%;justify-content:center;text-align:center}
+.sum{padding:12px 14px;margin-bottom:14px;border-radius:12px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);font-size:13px}.sum:empty{display:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.btn-p{position:relative;overflow:hidden}.btn-p::after{content:"";position:absolute;inset:0;pointer-events:none;translate:-120% 0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transition:translate .7s}.btn-p:hover::after{translate:120% 0}
+header{transition:background .3s,box-shadow .3s}header.sc{background:rgba(15,23,42,.9);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rv{opacity:0}.rv.in{animation:rise .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
+@keyframes rise{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
+.ord{width:100%;justify-content:center;margin-top:16px;padding:11px}
+.nr{display:flex;align-items:center;gap:10px}
+.burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.burger span{width:20px;height:2px;border-radius:2px;background:var(--text);transition:translate .3s,rotate .3s,opacity .2s}
+.burger.on span:nth-child(1){translate:0 7px;rotate:45deg}.burger.on span:nth-child(2){opacity:0}.burger.on span:nth-child(3){translate:0 -7px;rotate:-45deg}
+.mpanel{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;padding:14px 20px 20px;background:rgba(15,23,42,.97);border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.4);visibility:hidden;opacity:0;translate:0 -12px;transition:opacity .3s,translate .3s,visibility .3s}
+.mpanel.open{visibility:visible;opacity:1;translate:0 0}
+.mpanel a{padding:14px 12px;border-radius:12px;font-weight:700;transition:background .2s,color .2s}.mpanel a:hover{background:var(--card);color:var(--teal)}
+.mpanel .btn{margin-top:10px;justify-content:center}
+@media(max-width:860px){.menu{display:none}.burger{display:flex}.mpanel{display:flex}}
+@media(max-width:560px){.hcta{display:none}}
+body.lock{overflow:hidden}
+.modal{display:grid;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.modal.open{visibility:visible;opacity:1}
+.box{max-height:calc(100dvh - 40px);overflow:auto;animation:none;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.modal.open .box{transform:none}
+.fld{position:relative;margin-bottom:12px}.fld .i{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--mute);transition:color .2s}.fld:focus-within .i{color:var(--teal)}
+.fld input{margin:0;padding-left:44px;font-size:16px}
+.err{color:#FB7185;font-size:13px;margin:-2px 0 10px}.err:empty{display:none}
+.shake{animation:shake .4s}@keyframes shake{25%{translate:-7px 0}75%{translate:7px 0}}
+.tick{display:block;width:96px;height:96px;margin:6px auto 16px;fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px rgba(45,212,191,.6))}
+.tc{stroke-dasharray:151;stroke-dashoffset:151}.tp{stroke-dasharray:46;stroke-dashoffset:46}
+.ok.show .tick{animation:pop .6s .1s both}.ok.show .tc{animation:draw .7s ease forwards}.ok.show .tp{animation:draw .5s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{scale:.6}60%{scale:1.08}to{scale:1}}
+.ok .btn{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important}.rv.in{animation:none}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:680px){.res{grid-template-columns:1fr}.calc{padding:22px 16px}.opts{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.grid4,.steps{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.step .arr{display:none}.hero .wrap{grid-template-columns:1fr}.vis{height:380px}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.grid4,.steps,.grid3,.fgrid{grid-template-columns:1fr}section{padding:52px 0}.hero{padding-top:40px}.nav .btn{padding:10px 14px;font-size:13px}.cta .btn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+<symbol id="smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+<symbol id="tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 10v2l1 1M16.13 7.66l-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05M7.88 16.36l.8 4a2 2 0 0 0 2 1.64h2.7a2 2 0 0 0 2-1.61l.81-4.05"/></symbol>
+<symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+<symbol id="droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="crack" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="m13 5-3 5 4 3-3 6"/></symbol>
+</defs>
+</svg>
+
+<header>
+<div class="wrap nav">
+<a href="#top" class="logo"><span><svg class="i"><use href="#wrench"/></svg></span>FixLab</a>
+<nav class="menu"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<div class="nr"><button class="btn btn-p hcta" data-open><svg class="i"><use href="#phone"/></svg>Быстрый вызов мастера</button><button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</div>
+<div class="mpanel" id="mpanel"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><button class="btn btn-p" data-open><svg class="i"><use href="#phone"/></svg>Быстрый вызов мастера</button></div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="tag"><svg class="i"><use href="#bolt"/></svg>Сервисный центр №1 в вашем городе</span>
+<h1>Вернем вашу технику <em>к жизни за 40 минут</em></h1>
+<p>Бесплатная диагностика, оригинальные комплектующие и гарантия 1 год на любой ремонт. Работаем со смартфонами, ноутбуками и планшетами всех брендов.</p>
+<div class="cta">
+<a href="#prices" class="btn btn-p">Рассчитать стоимость<svg class="i"><use href="#arrow"/></svg></a>
+<a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-g"><svg class="i"><use href="#send"/></svg>Написать в Telegram</a>
+</div>
+</div>
+<div class="vis" aria-hidden="true">
+<div class="orb"></div>
+<div class="phone"><svg class="i"><use href="#wrench"/></svg></div>
+<div class="chip glass c1"><svg class="i"><use href="#clock"/></svg>Ремонт от 40 мин</div>
+<div class="chip glass c2"><svg class="i"><use href="#shield"/></svg>Гарантия 1 год</div>
+<div class="chip glass c3"><svg class="i"><use href="#cpu"/></svg>Оригинальные детали</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<h2>Почему выбирают нас</h2>
+<p class="sub">Прозрачные условия и забота о вашем устройстве на каждом этапе.</p>
+<div class="grid4">
+<div class="glass feat"><div class="ico"><svg class="i"><use href="#search"/></svg></div><h3>Бесплатная диагностика</h3><p>Найдем причину поломки и назовем точную цену до начала ремонта.</p></div>
+<div class="glass feat"><div class="ico"><svg class="i"><use href="#cpu"/></svg></div><h3>Оригинальные запчасти</h3><p>Только проверенные комплектующие с сертификатами качества.</p></div>
+<div class="glass feat"><div class="ico"><svg class="i"><use href="#truck"/></svg></div><h3>Выезд курьера за 0 ₽</h3><p>Заберем устройство и вернем его после ремонта бесплатно.</p></div>
+<div class="glass feat"><div class="ico"><svg class="i"><use href="#shield"/></svg></div><h3>Гарантия до 2 лет</h3><p>Письменная гарантия на работы и установленные детали.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prices">
+<div class="wrap">
+<h2>Цены на популярные ремонты</h2>
+<p class="sub">Выберите тип техники — мы покажем частые поломки, сроки и стоимость.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid3" id="cards"></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Как мы работаем</h2>
+<p class="sub">Четыре простых шага от заявки до готового устройства.</p>
+<div class="steps">
+<div class="glass step"><div class="num">01</div><h3>Заявка</h3><p>Оставьте заявку на сайте или позвоните — ответим за 2 минуты.</p><span class="arr"><svg class="i"><use href="#arrow"/></svg></span></div>
+<div class="glass step"><div class="num">02</div><h3>Диагностика</h3><p>Бесплатно проверим устройство и согласуем стоимость.</p><span class="arr"><svg class="i"><use href="#arrow"/></svg></span></div>
+<div class="glass step"><div class="num">03</div><h3>Ремонт</h3><p>Мастер заменит детали за 40 минут — 2 часа в зависимости от сложности.</p><span class="arr"><svg class="i"><use href="#arrow"/></svg></span></div>
+<div class="glass step"><div class="num">04</div><h3>Выдача</h3><p>Вернем технику, выдадим гарантийный талон и чек.</p><span class="arr"><svg class="i"><use href="#arrow"/></svg></span></div>
+</div>
+</div>
+</section>
+
+<section id="calculator">
+<div class="wrap">
+<h2>Онлайн-калькулятор стоимости ремонта</h2>
+<p class="sub">Ответьте на три вопроса — и узнайте примерную цену и срок ремонта.</p>
+<div class="glass calc"><div class="prog" id="prog"></div><div id="cbody"></div></div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<h2>Отзывы клиентов</h2>
+<p class="sub">Более 12 000 отремонтированных устройств и сотни благодарностей.</p>
+<div class="grid3" id="revs"></div>
+</div>
+</section>
+</main>
+
+<footer id="contacts">
+<div class="wrap">
+<div class="fgrid">
+<div>
+<a href="#top" class="logo"><span><svg class="i"><use href="#wrench"/></svg></span>FixLab</a>
+<p style="color:var(--mute)">Профессиональный ремонт цифровой техники с гарантией и заботой о клиенте.</p>
+<div class="soc">
+<a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i"><use href="#send"/></svg></a>
+<a href="#" aria-label="Сайт"><svg class="i"><use href="#globe"/></svg></a>
+<a href="#" aria-label="Почта"><svg class="i"><use href="#mail"/></svg></a>
+</div>
+</div>
+<div>
+<h4>Контакты</h4>
+<div class="li"><svg class="i"><use href="#phone"/></svg>+7 (900) 000-00-00</div>
+<div class="li"><svg class="i"><use href="#mail"/></svg>hello@fixlab.example</div>
+<div class="li"><svg class="i"><use href="#pin"/></svg>г. Москва, ул. Примерная, 12</div>
+</div>
+<div>
+<h4>График работы</h4>
+<div class="li"><svg class="i"><use href="#clock"/></svg>Пн–Пт: 9:00–21:00</div>
+<div class="li"><svg class="i"><use href="#clock"/></svg>Сб–Вс: 10:00–19:00</div>
+<button class="btn btn-p" data-open style="margin-top:8px">Оставить заявку</button>
+</div>
+</div>
+<div class="copy">© 2026 FixLab. Все права защищены.</div>
+</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Заявка на ремонт">
+<div class="glass box">
+<button class="x" id="close" aria-label="Закрыть"><svg class="i"><use href="#x"/></svg></button>
+<div id="formWrap">
+<div class="ico"><svg class="i"><use href="#wrench"/></svg></div><h3>Заявка на ремонт</h3>
+<p>Перезвоним в течение 5 минут и уточним детали.</p>
+<div class="sum" id="sum"></div>
+<form id="form" novalidate>
+<div class="fld"><svg class="i"><use href="#user"/></svg><input type="text" id="name" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя"></div>
+<div class="fld"><svg class="i"><use href="#phone"/></svg><input type="tel" id="tel" placeholder="Телефон" autocomplete="tel" inputmode="tel" aria-label="Телефон"></div>
+<div class="err" id="err" role="alert"></div>
+<button class="btn btn-p" style="width:100%;justify-content:center" type="submit">Отправить заявку</button>
+</form>
+</div>
+<div class="ok" id="ok"><svg class="tick" viewBox="0 0 52 52"><circle class="tc" cx="26" cy="26" r="24"/><path class="tp" d="M15 27l7 7 15-16"/></svg><h3>Заявка отправлена!</h3><p>Спасибо! Мастер перезвонит вам в течение 5 минут.</p><button class="btn btn-p" type="button" id="done">Отлично</button></div>
+</div>
+</div>
+
+<script>
+const DATA={
+"iPhone":[["Замена экрана","40 мин","от 4 900 ₽"],["Замена аккумулятора","30 мин","от 2 500 ₽"],["Ремонт после воды","1–2 дня","от 3 500 ₽"],["Замена задней крышки","50 мин","от 3 200 ₽"],["Ремонт разъема зарядки","1 час","от 1 900 ₽"],["Замена камеры","1 час","от 3 800 ₽"]],
+"Android":[["Замена дисплея","45 мин","от 3 500 ₽"],["Замена аккумулятора","30 мин","от 1 800 ₽"],["Замена разъема","1 час","от 1 500 ₽"],["Прошивка и разблокировка","40 мин","от 1 200 ₽"],["Ремонт после воды","1–2 дня","от 2 900 ₽"],["Замена динамика","40 мин","от 1 400 ₽"]],
+"Ноутбуки":[["Чистка и замена термопасты","1 час","от 1 500 ₽"],["Замена матрицы","2 часа","от 5 500 ₽"],["Замена SSD / апгрейд ОЗУ","40 мин","от 1 200 ₽"],["Ремонт клавиатуры","1,5 часа","от 2 200 ₽"],["Установка Windows","1 час","от 1 300 ₽"],["Ремонт материнской платы","1–3 дня","от 3 500 ₽"]],
+"Планшеты":[["Замена сенсорного стекла","1 час","от 3 200 ₽"],["Замена аккумулятора","45 мин","от 2 300 ₽"],["Ремонт разъема питания","1 час","от 1 700 ₽"],["Восстановление ПО","40 мин","от 1 100 ₽"],["Замена дисплея","1,5 часа","от 4 800 ₽"],["Ремонт после воды","1–2 дня","от 3 000 ₽"]]};
+const REV=[["Анна К.","iPhone 13","Заменили экран за 40 минут, пока пила кофе. Выглядит как новый, дали гарантию на год."],["Дмитрий С.","MacBook Pro 14","Ноутбук перегревался и шумел. Почистили, поменяли термопасту — теперь тишина и прохлада."],["Елена М.","Samsung Galaxy S22","Курьер забрал телефон и привез обратно в тот же день. Цена совпала с названной заранее."]];
+const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const tabs=document.getElementById('tabs'),cards=document.getElementById('cards');
+function show(k){
+ [...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));
+ cards.innerHTML=DATA[k].map((r,i)=>`<div class="glass price" style="animation-delay:${i*60}ms"><h3>${r[0]}</h3><div class="meta"><span class="time">${ic('clock')}${r[1]}</span><span class="cost">${r[2]}</span></div><button class="btn btn-g ord" data-s="${r[0]}">Заказать</button></div>`).join('');cards.querySelectorAll('.ord').forEach(o=>o.onclick=()=>{open();sumEl.textContent=k+' · '+o.dataset.s});
+}
+Object.keys(DATA).forEach(k=>{const b=document.createElement('button');b.className='tab';b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b)});
+show('iPhone');
+document.getElementById('revs').innerHTML=REV.map(r=>`<div class="glass rev"><div class="stars">${ic('star').repeat(5)}</div><p>«${r[2]}»</p><div class="who"><div class="av">${r[0][0]}</div><div><b>${r[0]}</b><small>${r[1]}</small></div></div></div>`).join('');
+const modal=document.getElementById('modal'),fw=document.getElementById('formWrap'),ok=document.getElementById('ok');
+const sumEl=document.getElementById('sum');
+let lastF;function open(){fw.style.display='block';ok.style.display='none';ok.classList.remove('show');sumEl.textContent='';const f=document.getElementById('form');f.reset();f.classList.remove('shake');document.getElementById('err').textContent='';lastF=document.activeElement;modal.classList.add('open');document.body.classList.add('lock');if(matchMedia('(hover:hover)').matches)setTimeout(()=>document.getElementById('name').focus(),350)}
+function close(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');document.body.classList.remove('lock');if(lastF&&lastF.focus)lastF.focus()}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=open);
+document.getElementById('close').onclick=close;
+modal.onclick=e=>{if(e.target===modal)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const tel=document.getElementById('tel'),nm=document.getElementById('name'),err=document.getElementById('err'),frm=document.getElementById('form');
+tel.addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;let d=tel.value.replace(/\D/g,'');if(d[0]=='7'||d[0]=='8')d=d.slice(1);d=d.slice(0,10);let r='+7';if(d.length)r+=' ('+d.slice(0,3);if(d.length>=3)r+=')';if(d.length>3)r+=' '+d.slice(3,6);if(d.length>6)r+='-'+d.slice(6,8);if(d.length>8)r+='-'+d.slice(8,10);tel.value=d.length?r:''});
+frm.onsubmit=e=>{e.preventDefault();const bad=nm.value.trim().length<2?'Введите ваше имя':tel.value.replace(/\D/g,'').length<11?'Введите номер телефона полностью':'';if(bad){err.textContent=bad;frm.classList.remove('shake');void frm.offsetWidth;frm.classList.add('shake');return}err.textContent='';fw.style.display='none';ok.style.display='block';ok.classList.remove('show');void ok.offsetWidth;ok.classList.add('show');frm.reset()};
+document.getElementById('done').onclick=close;
+
+/* Калькулятор */
+const CD={"Смартфон":{i:'smartphone',b:{"Apple":1.35,"Samsung":1.15,"Xiaomi":.9,"Huawei / Honor":.95,"Другой":1}},"Ноутбук":{i:'laptop',b:{"Apple":1.5,"Asus":1,"Lenovo":.95,"HP":.95,"Acer":.9,"Другой":1}},"Планшет":{i:'tablet',b:{"Apple":1.4,"Samsung":1.1,"Xiaomi":.85,"Lenovo":.85,"Другой":1}},"Часы":{i:'watch',b:{"Apple Watch":1.3,"Samsung":1.1,"Xiaomi / Amazfit":.7,"Garmin":1.2,"Другой":1}}};
+const PR={"Разбит экран":{i:'crack',d:{"Смартфон":[3500,"40 мин"],"Ноутбук":[5500,"2 часа"],"Планшет":[3200,"1 час"],"Часы":[2800,"1 час"]}},"Быстро разряжается":{i:'battery',d:{"Смартфон":[1800,"30 мин"],"Ноутбук":[3200,"1 час"],"Планшет":[2300,"45 мин"],"Часы":[1500,"40 мин"]}},"Не включается":{i:'power',d:{"Смартфон":[2500,"1–2 часа"],"Ноутбук":[3500,"1–3 дня"],"Планшет":[2600,"1–2 часа"],"Часы":[1800,"1–2 часа"]}},"Попала вода":{i:'droplet',d:{"Смартфон":[3000,"1–2 дня"],"Ноутбук":[4500,"1–3 дня"],"Планшет":[3000,"1–2 дня"],"Часы":[2200,"1–2 дня"]}}};
+const S={n:0},TT=['Тип устройства','Бренд','Проблема'],money=v=>v.toLocaleString('ru-RU')+' ₽';
+function calc(){
+ const p=document.getElementById('prog'),b=document.getElementById('cbody');
+ p.innerHTML=[0,1,2].map(i=>`<div class="seg${S.n>=i?' on':''}"></div>`).join('');
+ let h='';
+ if(S.n<3){
+  const list=S.n==0?Object.keys(CD):S.n==1?Object.keys(CD[S.dev].b):Object.keys(PR);
+  const icon=v=>S.n==0?CD[v].i:S.n==2?PR[v].i:'';
+  h=`<div class="clab">Шаг ${S.n+1} из 3 · ${TT[S.n]}</div><div class="opts">`+list.map(v=>`<button class="opt" data-v="${v}">${icon(v)?ic(icon(v)):''}${v}</button>`).join('')+'</div>';
+  if(S.n>0)h+=`<button class="link" id="back">${ic('arrow')}Назад</button>`;
+ }else{
+  const [base,time]=PR[S.prob].d[S.dev],price=Math.round(base*CD[S.dev].b[S.brand]/100)*100,disc=Math.round(price*.9/10)*10;
+  S.txt=`${S.dev} ${S.brand} · ${S.prob} · цена со скидкой 10%: от ${money(disc)} · срок: ${time}`;
+  h=`<div class="clab">Ваш расчёт</div><div class="res"><div class="rl"><div class="chips"><span>${S.dev}</span><span>${S.brand}</span><span>${S.prob}</span></div><div class="old">от ${money(price)}</div><div class="big">от ${money(disc)}</div><div class="note">Цена со скидкой 10% при заявке онлайн</div></div><div class="rr"><div class="li">${ic('clock')}Время ремонта: <b>&nbsp;${time}</b></div><div class="li">${ic('shield')}Гарантия до 2 лет</div><div class="li">${ic('search')}Диагностика бесплатно</div><button class="btn btn-p" id="lock">Зафиксировать цену со скидкой 10%</button></div></div><button class="link" id="again">Начать заново</button>`;
+ }
+ b.innerHTML=`<div class="cstep">${h}</div>`;
+ b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const v=o.dataset.v;if(S.n==0){S.dev=v;S.brand=null}else if(S.n==1)S.brand=v;else S.prob=v;S.n++;calc()});
+ const bk=document.getElementById('back');if(bk)bk.onclick=()=>{S.n--;calc()};
+ const ag=document.getElementById('again');if(ag)ag.onclick=()=>{S.n=0;calc()};
+ const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{open();sumEl.textContent=S.txt};
+}
+calc();
+
+/* Бургер-меню */
+const bg=document.getElementById('burger'),mp=document.getElementById('mpanel'),hd=document.querySelector('header');
+function mclose(){bg.classList.remove('on');mp.classList.remove('open');bg.setAttribute('aria-expanded','false')}
+bg.onclick=()=>{const o=!mp.classList.contains('open');bg.classList.toggle('on',o);mp.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o))};
+mp.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',mclose));
+addEventListener('resize',()=>{if(innerWidth>860)mclose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mclose()});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))mclose()});
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
+
+/* Плавное появление при прокрутке */
+const rvSel='section h2,.sub,.hero .tag,.hero h1,.hero p,.cta,.vis,.feat,.step,.calc,.rev,.fgrid>div,.tabs,#cards';
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ document.querySelectorAll(rvSel).forEach(el=>{el.classList.add('rv');const s=[...el.parentNode.children].filter(c=>c.matches(rvSel));el.style.setProperty('--d',s.indexOf(el)*90+'ms');io.observe(el)});
+}
+</script>
+</body>
+</html>
